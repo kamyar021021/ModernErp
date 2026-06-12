@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+* {
+  cursor: none !important;
+}
+
+html,
+body {
+  background-color: #000000ea;
+}
+
+input,
+textarea,
+select {
+  cursor: text !important;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
+}
+
+@keyframes marquee-vertical {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+  }
+}
+
+.animate-marquee {
+  animation: marquee var(--duration) infinite linear;
+}
+
+.animate-marquee-vertical {
+  animation: marquee-vertical var(--duration) infinite linear;
+}
+
+.reverse-marquee .animate-marquee {
+  animation-direction: reverse !important;
+}
